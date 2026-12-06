@@ -439,6 +439,14 @@ Caffeine lives inside the JVM heap. Unlike Redis there is no CLI or external pro
 
 ---
 
+## Companion Service
+
+[shiprate-intelligence](https://github.com/AayushNM/shiprate-intelligence) is a Python/LangGraph service that triages rating failures from this API using Claude, with a human-approval step before remediation. `docker-compose.yml` here builds both services, so clone the two repos side by side.
+
+> Credentials in `application.yaml`, `docker-compose.yml` and `.env.example` are local demo defaults only. Never reuse them anywhere real.
+
+---
+
 ## License
 
 MIT
