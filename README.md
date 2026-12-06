@@ -445,8 +445,3 @@ Caffeine lives inside the JVM heap. Unlike Redis there is no CLI or external pro
 
 > Credentials in `application.yaml`, `docker-compose.yml` and `.env.example` are local demo defaults only. Never reuse them anywhere real.
 
----
-
-## License
-
-MIT
