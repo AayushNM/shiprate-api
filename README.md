@@ -59,7 +59,7 @@ Two caching layers are deliberately used for different purposes:
 
 Every authenticated request previously re-parsed and cryptographically verified the JWT from scratch. Caffeine caches parsed `Claims` by token string for 10 minutes (well within the 24hr token TTL). Cache miss = one cryptographic parse. All subsequent hits = in-memory HashMap lookup in nanoseconds. Max 1,000 entries. Configured in `JwtUtil` via `@PostConstruct`.
 
-This mirrors the FedEx production pattern — Okta JWT tokens were cached in Caffeine to avoid synchronous network calls to Okta on every request. Here the expensive operation is local cryptographic work rather than a network call, but the caching pattern is identical.
+This is the same idea as caching any expensive per-request check: do the work once and reuse the result. Here the expensive operation is local cryptographic work rather than a network call, but the caching pattern is identical.
 
 **Redis (distributed) — surcharge rate lookups**
 

@@ -24,7 +24,7 @@ public class JwtUtil {
 
     // Caffeine in-process cache: token string → parsed Claims object
     // Eliminates repeated cryptographic verification on every authenticated request
-    // Same pattern as FedEx Okta JWT pre-caching — cache the result, not the token fetch
+    // Cache the result of the expensive validation rather than repeating it on every request
     private Cache<String, Claims> claimsCache;
 
     // @PostConstruct runs once after the bean is fully initialized
